@@ -1,6 +1,6 @@
 [
   {
-    "id": 1,
+    "id": "1",
     "title": "Biotech & Health Tech Integration",
     "description": "Actively networking and searching for summer roles in the biotechnology sector to apply my academic background in medical bioinformatics to real-world healthcare challenges.",
     "tags": [
@@ -15,9 +15,9 @@
     ]
   },
   {
-    "id": 2,
-    "title": "Securities Licensing Preparation",
-    "description": "Preparing for Canadian securities licensing over the summer to formalize my understanding of capital markets, financial instruments, and regulatory frameworks.",
+    "id": "2",
+    "title": "Securities Licensing Completion and LLQP Exam",
+    "description": "Completed Canadian securities licensing over the summer to formalize my understanding of capital markets, financial instruments, and regulatory frameworks. Waiting for results on LLQP Exam.",
     "tags": [
       {
         "name": "Certification",
@@ -30,7 +30,7 @@
     ]
   },
   {
-    "id": 3,
+    "id": "3",
     "title": "Active Market Analysis",
     "description": "Monitoring global markets daily and actively managing a personal investment portfolio spanning traditional equities, CDRs, and digital assets.",
     "tags": [
@@ -45,7 +45,7 @@
     ]
   },
   {
-    "id": 4,
+    "id": "4",
     "title": "Summer Softball (Team Captain)",
     "description": "Captaining a local summer softball team. Managing roster logistics, game strategy, and fostering a highly collaborative and competitive team culture.",
     "tags": [
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "id": 5,
+    "id": "5",
     "title": "Photography & Visual Archives",
     "description": "Pursuing photography as a creative outlet and documenting daily ventures. Currently conceptualizing and planning the launch of a dedicated visual portfolio account.",
     "tags": [

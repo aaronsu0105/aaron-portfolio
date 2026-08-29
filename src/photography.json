@@ -3,11 +3,11 @@
     "id": 1,
     "title": "LA Photoshoot",
     "description": "LA Photoshoot of my friend Shine Park",
-    "coverImage": "/shine.jpg",
+    "coverImage": "/shine.JPG",
     "images": [
-      "/shine.jpg",
-      "/shine_at_grove.jpg",
-      "/shine_at_dis.jpg"
+      "/shine.JPG",
+      "/shine_at_grove.JPG",
+      "/shine_at_dis.JPG"
     ]
   },
   {

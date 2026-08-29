@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "eyebrow": "Collection '26",
+    "name": "Aaron Su",
+    "roles": [
+      "Creative",
+      "Fullstack",
+      "Quant",
+      "Scholar"
+    ],
+    "location": "Toronto",
+    "sentence": "A {role} lives in {location}.",
+    "description": "Building at the seam of clinical data, software and markets, and caring about the details that make a system feel alive.",
+    "primaryLabel": "See Works",
+    "secondaryLabel": "Reach out",
+    "scrollLabel": "Scroll"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "lead": "Let's build",
+    "italic": "something",
+    "email": "aaron.su0105@gmail.com",
+    "marquee": "BUILDING THE FUTURE",
+    "availability": "Available for projects",
+    "footer": "Aaron Su",
+    "bookingLabel": "Book 15 minutes",
+    "bookingUrl": "https://cal.com/aaronsu0105/15min"
+  },
+  "socials": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "href": "https://github.com/aaronsu0105"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "href": "https://www.linkedin.com/in/aaronsu704844"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "href": "mailto:aaron.su0105@gmail.com"
+    }
+  ],
+  "stats": [
+    {
+      "value": "4+",
+      "label": "Years Volunteering"
+    },
+    {
+      "value": "50+",
+      "label": "Workshop Members Taught"
+    },
+    {
+      "value": "7",
+      "label": "Portfolio Positions Managed"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "Work",
+      "href": "#work"
+    },
+    {
+      "label": "Journal",
+      "href": "#journal"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Resume",
+      "href": "#resume"
+    },
+    {
+      "label": "Thinking",
+      "href": "#thinking"
+    }
+  ],
+  "holdings": {
+    "eyebrow": "Allocation",
+    "lead": "The book I",
+    "italic": "run",
+    "subtext": "A personal account managed across equities, CDRs and digital assets, the practical half of studying markets.",
+    "note": "Snapshot of a personal account. Not investment advice."
+  },
+  "experience": {
+    "eyebrow": "Trajectory",
+    "lead": "Where I've",
+    "italic": "been",
+    "subtext": "Roles, launches and the specialisation I'm heading into."
+  },
+  "resume": {
+    "file": "/aaron_su_resume-1-1-1.pdf",
+    "fileLabel": "Aaron Su resume",
+    "buttonLabel": "Download resume",
+    "cvFile": "/aaron_su_cv-1-1-1.pdf",
+    "cvFileLabel": "Aaron Su CV",
+    "cvButtonLabel": "Download CV"
+  },
+  "access": {
+    "eyebrow": "Before you read on",
+    "lead": "Leave a",
+    "italic": "note",
+    "subtext": "The rest of this section is how I actually approach things. Drop your email and it opens. I use it to reply, nothing else.",
+    "buttonLabel": "Open the section",
+    "note": "One address, no list software, no newsletter. Set an endpoint in the Site tab to collect these.",
+    "endpoint": "https://formspree.io/f/xzebbqyn"
+  },
+  "meta": {
+    "title": "Aaron Su, Bioinformatics and Software",
+    "description": "Medical sciences student at Western specialising in bioinformatics, working where clinical data, software and markets meet.",
+    "jobTitle": "Medical sciences student, bioinformatics",
+    "url": "https://aaron-portfolio.vercel.app"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "group": "Bioinformatics",
+    "items": [
+      "Python",
+      "Genomic pipelines",
+      "Variant calling",
+      "Algorithm validation",
+      "Biochemistry protocols",
+      "Lab instrumentation"
+    ]
+  },
+  {
+    "group": "Software",
+    "items": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Java",
+      "Git",
+      "Vercel"
+    ]
+  },
+  {
+    "group": "Markets",
+    "items": [
+      "Equity research",
+      "Position sizing",
+      "CDRs and digital assets",
+      "Canadian Securities Course (in progress)"
+    ]
+  },
+  {
+    "group": "Operations",
+    "items": [
+      "Payroll and tuition workflows",
+      "Scheduling and logistics",
+      "Teaching and workshops",
+      "Team leadership"
+    ]
+  }
+]

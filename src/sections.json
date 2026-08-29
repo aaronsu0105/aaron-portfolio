@@ -1,0 +1,37 @@
+{
+  "work": {
+    "eyebrow": "Selected Work",
+    "lead": "Featured",
+    "italic": "projects",
+    "subtext": "A selection of things I've built and studied, from concept to launch.",
+    "actionLabel": "View all work"
+  },
+  "journal": {
+    "eyebrow": "Journal",
+    "lead": "Recent",
+    "italic": "thoughts",
+    "subtext": "Sidequests, experiments and the things currently holding my attention.",
+    "actionLabel": "View all"
+  },
+  "explorations": {
+    "eyebrow": "Explorations",
+    "lead": "Visual",
+    "italic": "playground",
+    "subtext": "Photographs from local ventures, the unstructured half of the work.",
+    "actionLabel": "Get in touch"
+  },
+  "skills": {
+    "eyebrow": "Resume",
+    "lead": "Skills and",
+    "italic": "background",
+    "subtext": "The tools I actually reach for, grouped by the kind of problem they solve.",
+    "actionLabel": "Download resume"
+  },
+  "thinking": {
+    "eyebrow": "How I think",
+    "lead": "Ask me",
+    "italic": "something",
+    "subtext": "Pick a situation and see the approach. Written by me, not generated.",
+    "actionLabel": "Get in touch"
+  }
+}
