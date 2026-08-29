@@ -17,8 +17,17 @@ const escape = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/** Trailing slashes double up when joined with a path. */
-const trimSlash = (url) => String(url ?? '').replace(/\/+$/, '');
+/**
+ * Normalise whatever was typed into an absolute URL with no trailing slash.
+ * Link previews need an absolute address; a bare host like
+ * "example.vercel.app" is an easy thing to paste and silently breaks every
+ * og: tag, so assume https rather than emitting something unusable.
+ */
+const normaliseUrl = (value) => {
+  const url = String(value ?? '').trim().replace(/\/+$/, '');
+  if (!url) return '';
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+};
 
 export default function metaTags() {
   let root = process.cwd();
@@ -43,7 +52,7 @@ export default function metaTags() {
           return html;
         }
 
-        const url = trimSlash(site.meta?.url);
+        const url = normaliseUrl(site.meta?.url);
         const name = site.hero?.name ?? '';
         const description = site.meta?.description ?? site.hero?.description ?? '';
         const title = site.meta?.title || name;
