@@ -1,0 +1,14 @@
+/*
+ * The contact tile is dark in light mode and light in dark mode, so the stain
+ * colours swap sides here. The code itself is always dark on white.
+ */
+.dna {
+  --dna-1: #b7a5f7;
+  --dna-2: #dc9fe6;
+  --dna-3: #ff8ab2;
+}
+:global([data-theme="dark"]) .dna {
+  --dna-1: #4b3187;
+  --dna-2: #82267a;
+  --dna-3: #be2360;
+}

@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Palette comes from a histology slide. Hematoxylin stains nuclei a blue
+ * violet that is nearly black, eosin stains everything else pink, and the
+ * glass behind them reads as a warm white.
+ */
+:root {
+  --page: #f4f1ec;
+  --tile: #fffdfa;
+  --well: #f3efe9;
+  --ink: #1c1822;
+  --muted: #625b6a;
+  --line: rgb(28 24 34 / 0.1);
+  --edge: rgb(28 24 34 / 0.22);
+  --wire: #938d99;
+  --accent: #be2360;
+  --accent-text: #b41e59;
+  --accent-soft: #fae6ed;
+  --glow: rgb(190 35 96 / 0.09);
+  /* Headline and graphics. Violet to pink, the two stains. All pass 4.5:1 on a tile. */
+  --stain-1: #4b3187;
+  --stain-2: #8a2478;
+  --stain-3: #be2360;
+  --cell-idle: #cfc8d2;
+  --inverse: #1c1822;
+  --inverse-ink: #fbf7f4;
+  --inverse-muted: #b9b0bf;
+  --art-nota: linear-gradient(150deg, #fbe3d6 0%, #f7cfc0 55%, #e9c7dc 100%);
+  --art-tally: linear-gradient(150deg, #e3e6fb 0%, #ccd3f6 60%, #d9cdf2 100%);
+  --shadow-tile: 0 1px 1px rgb(28 24 34 / 0.03), 0 14px 34px -22px rgb(28 24 34 / 0.22);
+  --shadow-lift: 0 1px 1px rgb(28 24 34 / 0.03), 0 26px 48px -24px rgb(28 24 34 / 0.32);
+  --shadow-dock: 0 1px 1px rgb(28 24 34 / 0.05), 0 18px 40px -14px rgb(28 24 34 / 0.34);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #131017;
+  --tile: #1d1923;
+  --well: #28222f;
+  --ink: #f4f0f2;
+  --muted: #aca3b3;
+  --line: rgb(255 255 255 / 0.09);
+  --edge: rgb(255 255 255 / 0.24);
+  --wire: #6f6877;
+  --accent: #c92a68;
+  --accent-text: #ff8ab2;
+  --accent-soft: #3a1c2a;
+  --glow: rgb(255 138 178 / 0.08);
+  --stain-1: #c3b0ff;
+  --stain-2: #eea0e0;
+  --stain-3: #ff8ab2;
+  --cell-idle: #4a4254;
+  --inverse: #f4f0ec;
+  --inverse-ink: #1c1822;
+  --inverse-muted: #4f4858;
+  --art-nota: linear-gradient(150deg, #5a3429 0%, #6b3a34 55%, #4b2e46 100%);
+  --art-tally: linear-gradient(150deg, #2b2f55 0%, #343a6b 60%, #40315f 100%);
+  --shadow-tile: 0 0 0 1px rgb(255 255 255 / 0.04), 0 14px 34px -22px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.07), 0 26px 48px -24px rgb(0 0 0 / 0.9);
+  --shadow-dock: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -14px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-tile: var(--tile);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-wire: var(--wire);
+  --color-stain-1: var(--stain-1);
+  --color-stain-2: var(--stain-2);
+  --color-stain-3: var(--stain-3);
+  --color-cell-idle: var(--cell-idle);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+  --color-inverse-muted: var(--inverse-muted);
+  --shadow-tile: var(--shadow-tile);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-dock: var(--shadow-dock);
+  --shadow-art: 0 1px 2px rgb(28 24 34 / 0.08), 0 24px 44px -20px rgb(28 24 34 / 0.42);
+  --radius-tile: 28px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  /* Room the dock takes at the bottom, including the phone's own safe area. */
+  --dock-space: calc(88px + env(safe-area-inset-bottom));
+  scroll-padding-top: 24px;
+  scroll-padding-bottom: calc(var(--dock-space) + 12px);
+}
+
+body {
+  /* Width of the scrollbar while a case study hides it, so nothing jumps. */
+  padding-right: var(--scrollbar, 0px);
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+button {
+  cursor: pointer;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  #contact :focus-visible {
+    outline-color: var(--inverse-ink);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* First load: tiles rise in once, a beat apart. CSS so it never waits for JS. */
+/* Slides, never fades: a fade hides the headline from the first paint. */
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+/* Once the page has arrived, resizing across a breakpoint must not replay it. */
+:root:not([data-arrived]) .rise {
+  animation: rise 480ms var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Tiles tip a couple of degrees towards the cursor, with a soft glow under it. */
+.tilt {
+  position: relative;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 260ms var(--ease-out-soft),
+    box-shadow 260ms var(--ease-out-soft);
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--tile-glow, var(--glow)), transparent 70%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  .tilt:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .tilt:active {
+    transform: scale(0.985);
+  }
+}
+
+@keyframes ping-soft {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+/* A few pulses on arrival, then it rests. */
+.ping {
+  animation: ping-soft 1.4s ease-out 3;
+  opacity: 0;
+}
+
+/* Signal running along a line, used by the diagrams and the nodes graphic. */
+@keyframes signal {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.signal {
+  stroke-dasharray: 1;
+  animation: signal var(--signal-time, 380ms) var(--ease-out-soft) backwards;
+  animation-delay: var(--signal-delay, 0ms);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+.arrive {
+  animation: arrive 380ms var(--ease-out-soft) backwards;
+  animation-delay: var(--signal-delay, 0ms);
+}
+
+/* Set by useOnScreen. Anything animated rests while nobody can see it. */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tilt,
+  .tilt:active {
+    transform: none;
+  }
+}
+
+/* Buttons */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: clamp(15px, 4vw, 22px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform 200ms var(--ease-out-soft),
+    box-shadow 200ms var(--ease-out-soft),
+    background-color 200ms ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility pill-dark {
+  color: var(--inverse-ink);
+  background: var(--inverse);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 12px 22px -10px rgb(28 24 34 / 0.5);
+}
+@utility pill-light {
+  color: var(--ink);
+  background: var(--tile);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 8px 18px -14px rgb(28 24 34 / 0.4);
+}
