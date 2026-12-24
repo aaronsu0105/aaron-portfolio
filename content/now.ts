@@ -7,7 +7,7 @@ export const timeline: { when: string; now: boolean; items: { title: string; bod
     now: true,
     items: [
       { title: "Third year at Western", body: "Bioinformatics, in the BMSc program." },
-      { title: "Nota, beyond Windows", body: "It's a desktop download today. The browser is next." },
+      { title: "Nota, now on the web", body: "Try it in your browser, or download it for Windows." },
       { title: "Tally in testing", body: "The finance app is in closed internal testing." },
     ],
   },

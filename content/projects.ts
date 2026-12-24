@@ -97,7 +97,7 @@ export const projects: Project[] = [
     short: "Study app",
     summary:
       "A study brain for your courses. It connects your documents, assignment dates and exams, then helps you practise.",
-    status: "Free Windows download",
+    status: "Free on Windows and the web",
     tags: ["Tauri", "React", "TypeScript", "Python"],
     art: {
       tint: "var(--art-nota)",
@@ -158,10 +158,11 @@ export const projects: Project[] = [
           body: "I compared AI services on cost, pull in only the parts of a document that matter, and switch to a backup service automatically when one fails.",
         },
       ],
-      status: "Nota is a free Windows desktop download.",
-      next: ["A web version", "A calendar first redesign"],
+      status: "Nota is a free Windows download. There is also a web app you can try without signing in.",
+      next: ["A calendar first redesign"],
       links: [
-        { label: "Nota website", href: "https://aaronsu0105.github.io/nota/", icon: "globe" },
+        { label: "Open the web app", href: "https://aaronsu0105.github.io/nota/app/", icon: "globe" },
+        { label: "Nota website", href: "https://aaronsu0105.github.io/nota/", icon: "link" },
         {
           label: "Get Nota for Windows",
           href: "https://github.com/aaronsu0105/nota/releases/latest",
