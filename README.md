@@ -1,6 +1,14 @@
 # Aaron Su, portfolio
 
-Next.js, TypeScript, Tailwind, Motion, Lenis and Lucide.
+My portfolio site. It shows two projects I built, Nota and Tally, plus my skills, licenses and resume.
+
+**[See it live](https://aaron-portfolio-111.vercel.app)**
+
+## Built with
+
+Next.js, React, TypeScript, Tailwind, Motion, Lenis and Lucide.
+
+## Run it
 
 ```bash
 npm install
@@ -9,7 +17,7 @@ npm run build
 npm run typecheck
 ```
 
-## Changing things
+## Where things are
 
 | To change | Edit |
 | --- | --- |
@@ -20,33 +28,11 @@ npm run typecheck
 | Timeline | `content/now.ts` |
 | Licenses | `content/credentials.ts` |
 | About, tools, contact | `content/about.ts` |
-| QR code words (it points at the LinkedIn link in `site.ts`) | `content/qr.ts` |
+| QR code words | `content/qr.ts` |
 | Colours, light and dark | the top of `app/globals.css` |
 
-### Your photo
-
-Put a square image in `public` and set `hero.photo` in `content/hero.ts` to its path, like `"/me.jpg"`.
-
-### A third project
-
-1. Put its icon and screenshots in `public/projects`.
-2. Copy a block in `content/projects.ts` and change the words.
-3. Give it a hub in `content/skills.ts`: a free spot in the graphic and the skills it uses.
-
-The tile, case study, dock icon and graphic all pick it up. A third tile takes the full width.
-`art.images` can be an empty list, in which case the icon is shown on its own.
-
-### Still missing
-
-Nothing unfinished shows on the page. These appear once you fill them in:
-
-- Your photo: `photo` in `content/hero.ts`
-- Status or year of each license: `status` in `content/credentials.ts`
-- Tally's next step and link: `next` and `links` in `content/projects.ts`
-
-Not sure about something yet? Write it as `[PLACEHOLDER: ...]` and it is highlighted on the page.
+The design plan is in [DESIGN.md](DESIGN.md).
 
 ## Deploying
 
-Runs on Vercel's free plan with no settings or environment variables. `vercel.json` sets the framework,
-because this project used to be a Vite app.
+Runs on Vercel's free plan with no settings or environment variables.
