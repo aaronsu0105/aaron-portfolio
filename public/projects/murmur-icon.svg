@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><linearGradient id="flock" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#7ba888"/><stop offset=".22" stop-color="#94a076"/><stop offset=".44" stop-color="#e8935f"/>
+    <stop offset=".7" stop-color="#c4668a"/><stop offset=".86" stop-color="#625aa6"/><stop offset="1" stop-color="#5550a0"/>
+  </linearGradient></defs>
+  <rect width="48" height="48" fill="#faf7f2"/>
+  <path transform="translate(6 5.5) scale(1.125)" d="M2.5 23.5C7 23 6.5 13 10 13S12.6 22.5 15.6 22.5 19.4 8.5 22.6 8.5 23.4 23.7 29.5 23.7" fill="none" stroke="url(#flock)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

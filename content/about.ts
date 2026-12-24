@@ -14,6 +14,6 @@ export const about = {
 
 export const contact = {
   heading: "Hiring for Summer 2027? Let's talk.",
-  body: "Questions about Nota or Tally are welcome too.",
+  body: "Questions about Nota, Tally or Murmur are welcome too.",
   resume: "Resume",
 };

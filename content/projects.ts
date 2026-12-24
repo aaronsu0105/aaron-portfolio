@@ -2,10 +2,10 @@
  * Every project on the site lives here. The tiles, the case studies, the dock
  * icons and the connected nodes graphic all read from this one list.
  *
- * To add a third project:
+ * To add another project:
  *   1. Drop an icon (and any screenshots) in public/projects.
  *   2. Copy a block below and change the words.
- *   3. Give it a hub in content/skills.ts with the skills it uses.
+ *   3. If it should be in the skills graphic, give it a hub in content/skills.ts.
  *
  * Anything still unknown is written as [PLACEHOLDER: what is missing].
  * The site highlights those so they are hard to miss.
@@ -35,7 +35,8 @@ export type ProjectLink = {
   /** Leave out until you have the link. The button shows as a placeholder. */
   href?: string;
   icon: IconName;
-  primary?: boolean;
+  /** The main button. "desktop" is for downloads that are no use on a phone, so there the others lead. */
+  primary?: boolean | "desktop";
 };
 
 export type IconName =
@@ -55,7 +56,11 @@ export type IconName =
   | "check"
   | "download"
   | "globe"
-  | "link";
+  | "link"
+  | "news"
+  | "trend"
+  | "mood"
+  | "lab";
 
 export type Project = {
   id: string;
@@ -65,6 +70,8 @@ export type Project = {
   /** A word or two for tight spots, like the skills graphic. */
   short: string;
   summary: string;
+  /** A small label next to the name, for a project that is not finished. */
+  badge?: string;
   status: string;
   tags: string[];
   art: { tint: string; images: ArtImage[] };
@@ -83,9 +90,9 @@ export type Project = {
 };
 
 export const projectsIntro = {
-  title: "Two projects I built",
-  /** Phones show one project at a time, so this says both at once. */
-  short: "Nota, a study app. Tally, a finance app.",
+  title: "What I'm building",
+  /** Phones show one project at a time, so this names them all at once. */
+  short: "Nota, a study app. Tally, a finance app. Murmur, a market mood app.",
 };
 
 export const projects: Project[] = [
@@ -120,8 +127,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       lead: "The study app I use daily.",
-      problem:
-        "A course is documents, assignment dates and exams. Nota is there to connect them.",
+      problem: "A course is documents, assignment dates and exams. Nota is there to connect them.",
       built: [
         "Nota is an AI study app. It combines document Q&A with active practice, so you can ask about your material and then test yourself on it.",
       ],
@@ -167,7 +173,7 @@ export const projects: Project[] = [
           label: "Get Nota for Windows",
           href: "https://github.com/aaronsu0105/nota/releases/latest",
           icon: "download",
-          primary: true,
+          primary: "desktop",
         },
       ],
     },
@@ -196,8 +202,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       lead: "A full stack finance app with a Rust backend.",
-      problem:
-        "Tally puts bank sync, budgeting, card rewards and group expenses in one app.",
+      problem: "Tally puts bank sync, budgeting, card rewards and group expenses in one app.",
       built: [
         "It's Tauri, React and TypeScript, with a Rust backend, about 330 Rust unit tests and Firebase Cloud Functions.",
         "Bank sync goes through Plaid. Subscriptions are verified server side with Google Play Billing.",
@@ -230,6 +235,91 @@ export const projects: Project[] = [
       // Left empty, these two parts stay off the page.
       next: [],
       links: [],
+    },
+  },
+  {
+    id: "murmur",
+    name: "Murmur",
+    icon: "/projects/murmur-icon.svg",
+    kind: "Market mood app",
+    short: "Market mood",
+    summary:
+      "Reads the mood of the market, from calm to hype to fear, and tests whether that mood says anything about prices. You can practise trades with pretend money.",
+    badge: "Work in progress",
+    status: "Live demo open, with sample data",
+    tags: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "scikit-learn"],
+    art: {
+      tint: "var(--art-murmur)",
+      images: [
+        {
+          src: "/projects/murmur-mood.webp",
+          width: 1400,
+          height: 571,
+          alt: "Murmur's crowd mood chart, a ribbon moving between calm, optimism, hype and fear, using sample data",
+          className:
+            "left-[4%] inset-y-0 my-auto h-fit w-[76%] max-w-[840px] rounded-[14px] sm:rounded-[18px] shadow-art",
+        },
+        {
+          src: "/projects/murmur-phone.webp",
+          width: 600,
+          height: 1298,
+          alt: "Murmur's opening screen on a phone, saying hear what the market feels and coming soon",
+          className: "right-[5%] inset-y-0 my-auto h-[86%] w-auto rounded-[14px] sm:rounded-[22px] shadow-art",
+        },
+      ],
+    },
+    caseStudy: {
+      lead: "Does the mood of the crowd move the market?",
+      problem:
+        "Hype is easy to feel and hard to measure. Murmur checks whether the mood of the crowd adds anything on top of prices and economic data.",
+      built: [
+        "The app is Next.js and TypeScript, with a Python and FastAPI backend, a PostgreSQL database, and models built with scikit-learn and LightGBM.",
+        "It has a crowd mood chart, practice trades with pretend money, a trade journal that can't be edited, and a Model lab that shows the real results, good or bad.",
+      ],
+      shot: {
+        src: "/projects/murmur-lab.webp",
+        width: 1300,
+        height: 835,
+        alt: "Murmur's Model lab, comparing each model with the usual rate. Most ranges touch the middle line, so there is no clear difference",
+        phone: {
+          src: "/projects/murmur-lab-phone.webp",
+          width: 712,
+          height: 1217,
+          alt: "Murmur's Model lab on a phone, comparing each model with the usual rate",
+        },
+      },
+      flows: [
+        {
+          label: "From crowd noise to a mood",
+          inputs: [
+            { label: "News and attention", icon: "news" },
+            { label: "Prices", icon: "trend" },
+            { label: "Economic data", icon: "bank" },
+          ],
+          core: { label: "Mood and models", icon: "mood" },
+          outputs: [
+            { label: "Crowd mood", icon: "brain" },
+            { label: "Tested results", icon: "lab" },
+          ],
+        },
+      ],
+      hardParts: [
+        {
+          title: "Not peeking at the future",
+          body: "Every record stores when it became available, so a test on a past day only uses what was known that evening. Automated tests check for leaks.",
+        },
+        {
+          title: "Being honest about the results",
+          body: "The last year of data is locked away for one final test. So far no model has shown a real trading edge, and the app says so.",
+        },
+      ],
+      status:
+        "Still being built. Anyone can open the demo, which runs on made up companies and prices. The Model lab results are real.",
+      next: ["Replay in the live demo: go back to a past day, then reveal what happened next"],
+      links: [
+        { label: "Try the live demo", href: "https://murmur-sigma-navy.vercel.app", icon: "play", primary: true },
+        { label: "Murmur website", href: "https://meet-murmur.vercel.app", icon: "globe" },
+      ],
     },
   },
 ];

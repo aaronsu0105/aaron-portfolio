@@ -1,14 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { House, Mail, Moon, Route, Sun, UserRound, WalletCards } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { projects } from "@/content/projects";
@@ -75,11 +68,7 @@ function Item({
   };
 
   return (
-    <motion.li
-      ref={ref}
-      style={{ width: size, height: size }}
-      className={`group relative shrink-0 ${className}`}
-    >
+    <motion.li ref={ref} style={{ width: size, height: size }} className={`group relative shrink-0 ${className}`}>
       {href ? (
         <a
           {...shared}
@@ -143,9 +132,7 @@ function useCurrent() {
 
 /** Tints the browser's own bars to match the page. */
 function paintBrowser() {
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", isDark() ? "#131017" : "#f4f1ec");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark() ? "#131017" : "#f4f1ec");
 }
 
 function toggleTheme() {
@@ -194,7 +181,8 @@ export function Dock() {
           onPointerLeave={() => mouseX.set(Infinity)}
           className="pointer-events-auto flex h-[62px] items-end gap-1 rounded-[24px] border border-line bg-tile p-2 shadow-dock sm:gap-1.5 md:bg-tile/92 md:backdrop-blur-xl"
         >
-          <Item label="Home" {...section("home")}>
+          {/* The smallest phones have no room for every tile, and the top is only a flick away. */}
+          <Item label="Home" {...section("home")} className="max-[359px]:hidden">
             <House />
           </Item>
           {projects.map((project) => (

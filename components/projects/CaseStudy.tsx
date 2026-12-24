@@ -4,11 +4,11 @@ import Image from "next/image";
 import { motion, useIsPresent } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { Project } from "@/content/projects";
+import type { Project, ProjectLink } from "@/content/projects";
 import { Copy } from "@/components/ui/Copy";
 import { FlowDiagram } from "@/components/projects/FlowDiagram";
 import { icons } from "@/components/ui/icons";
-import { ProjectArt, Tags } from "@/components/projects/ProjectArt";
+import { Badge, ProjectArt, Tags } from "@/components/projects/ProjectArt";
 import { useShell } from "@/components/projects/CaseStudyProvider";
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
@@ -174,6 +174,11 @@ export function CaseStudy({ project }: { project: Project }) {
                 >
                   {study.lead}
                 </p>
+                {project.badge && (
+                  <p>
+                    <Badge>{project.badge}</Badge>
+                  </p>
+                )}
                 <Tags tags={project.tags} />
               </div>
               <Part title="The problem">
@@ -227,8 +232,7 @@ export function CaseStudy({ project }: { project: Project }) {
                               href={link.href}
                               target="_blank"
                               rel="noreferrer"
-                              // A Windows download is no use on a phone, so there the other link leads.
-                              className={`pill ${link.primary ? "max-md:pill-light md:pill-dark" : "max-md:pill-dark md:pill-light"}`}
+                              className={`pill ${linkLook(link, study.links)}`}
                             >
                               <Icon aria-hidden="true" className="size-[18px]" />
                               {link.label}
@@ -251,8 +255,15 @@ export function CaseStudy({ project }: { project: Project }) {
   );
 }
 
+/** A Windows download is no use on a phone, so there the other links lead. */
+function linkLook(link: ProjectLink, all: ProjectLink[]) {
+  if (link.primary === "desktop") return "max-md:pill-light md:pill-dark";
+  if (link.primary) return "pill-dark";
+  return all.some((l) => l.primary === "desktop") ? "max-md:pill-dark md:pill-light" : "pill-light";
+}
+
 function Screenshot({ phone, ...wide }: NonNullable<Project["caseStudy"]["shot"]>) {
-  const look = "mt-1 h-auto w-full rounded-2xl";
+  const look = "mt-1 h-auto w-full rounded-2xl border border-line";
   return (
     <>
       <Image {...wide} alt={wide.alt} sizes="620px" className={`${look} ${phone ? "max-md:hidden" : ""}`} />

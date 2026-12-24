@@ -59,6 +59,16 @@ export function ProjectArt({
   );
 }
 
+/** Says a project is not finished yet. */
+export function Badge({ children }: { children: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-soft px-2.5 py-1 text-[13px] font-medium leading-tight tracking-normal text-accent-text">
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+      {children}
+    </span>
+  );
+}
+
 export function Tags({ tags, className = "" }: { tags: string[]; className?: string }) {
   return (
     <ul className={`flex flex-wrap gap-1.5 ${className}`} aria-label="Built with">

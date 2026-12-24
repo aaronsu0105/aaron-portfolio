@@ -1,6 +1,6 @@
 # Aaron Su, portfolio
 
-My portfolio site. It shows two projects I built, Nota and Tally, plus my skills, licenses and resume.
+My portfolio site. It shows my projects, Nota, Tally and Murmur, plus my skills, licenses and resume.
 
 **[See it live](https://aaron-portfolio-111.vercel.app)**
 

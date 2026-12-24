@@ -30,6 +30,7 @@
   --inverse-muted: #b9b0bf;
   --art-nota: linear-gradient(150deg, #fbe3d6 0%, #f7cfc0 55%, #e9c7dc 100%);
   --art-tally: linear-gradient(150deg, #e3e6fb 0%, #ccd3f6 60%, #d9cdf2 100%);
+  --art-murmur: linear-gradient(150deg, #dbe6dc 0%, #f3dcc8 48%, #dccfe9 100%);
   --shadow-tile: 0 1px 1px rgb(28 24 34 / 0.03), 0 14px 34px -22px rgb(28 24 34 / 0.22);
   --shadow-lift: 0 1px 1px rgb(28 24 34 / 0.03), 0 26px 48px -24px rgb(28 24 34 / 0.32);
   --shadow-dock: 0 1px 1px rgb(28 24 34 / 0.05), 0 18px 40px -14px rgb(28 24 34 / 0.34);
@@ -58,6 +59,7 @@
   --inverse-muted: #4f4858;
   --art-nota: linear-gradient(150deg, #5a3429 0%, #6b3a34 55%, #4b2e46 100%);
   --art-tally: linear-gradient(150deg, #2b2f55 0%, #343a6b 60%, #40315f 100%);
+  --art-murmur: linear-gradient(150deg, #2f4238 0%, #5b4236 48%, #40345a 100%);
   --shadow-tile: 0 0 0 1px rgb(255 255 255 / 0.04), 0 14px 34px -22px rgb(0 0 0 / 0.7);
   --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.07), 0 26px 48px -24px rgb(0 0 0 / 0.9);
   --shadow-dock: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -14px rgb(0 0 0 / 0.9);

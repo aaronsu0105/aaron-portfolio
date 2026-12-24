@@ -1,17 +1,21 @@
 import {
+  AudioLines,
   BookOpenCheck,
   Brain,
   CalendarDays,
   ChartPie,
+  ChartLine,
   Check,
   CreditCard,
   Download,
   FileText,
+  FlaskConical,
   Globe,
   Landmark,
   Link2,
   type LucideIcon,
   MessageCircleQuestion,
+  Newspaper,
   Play,
   Server,
   SquarePen,
@@ -38,6 +42,10 @@ export const icons: Record<IconName, LucideIcon> = {
   download: Download,
   globe: Globe,
   link: Link2,
+  news: Newspaper,
+  trend: ChartLine,
+  mood: AudioLines,
+  lab: FlaskConical,
 };
 
 /* Lucide dropped brand marks, so these two are drawn here. */
