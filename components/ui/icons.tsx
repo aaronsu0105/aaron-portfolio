@@ -1,51 +1,11 @@
-import {
-  AudioLines,
-  BookOpenCheck,
-  Brain,
-  CalendarDays,
-  ChartPie,
-  ChartLine,
-  Check,
-  CreditCard,
-  Download,
-  FileText,
-  FlaskConical,
-  Globe,
-  Landmark,
-  Link2,
-  type LucideIcon,
-  MessageCircleQuestion,
-  Newspaper,
-  Play,
-  Server,
-  SquarePen,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { Download, Globe, Link2, type LucideIcon, Play } from "lucide-react";
 import type { IconName } from "@/content/projects";
 
 export const icons: Record<IconName, LucideIcon> = {
-  file: FileText,
-  calendar: CalendarDays,
-  exam: SquarePen,
-  brain: Brain,
-  chat: MessageCircleQuestion,
-  practice: BookOpenCheck,
-  bank: Landmark,
-  wallet: Wallet,
-  card: CreditCard,
-  budget: ChartPie,
-  group: Users,
   play: Play,
-  server: Server,
-  check: Check,
   download: Download,
   globe: Globe,
   link: Link2,
-  news: Newspaper,
-  trend: ChartLine,
-  mood: AudioLines,
-  lab: FlaskConical,
 };
 
 /* Lucide dropped brand marks, so these two are drawn here. */

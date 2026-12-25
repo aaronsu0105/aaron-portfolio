@@ -1,0 +1,831 @@
+/* The glass wall. Moods, greys and the jar's violet are Murmur's own colours. */
+.panel {
+  --calm: #a6bd9b;
+  --calm-deep: #6f8f66;
+  --optimism: #efbb93;
+  --optimism-deep: #c98452;
+  --hype: #e0a0b0;
+  --hype-deep: #b9607a;
+  --fear: #928eb3;
+  --fear-deep: #69658f;
+  --river-face: #dcd8d3;
+  --river-deep: #aaa59f;
+  --white: #fff;
+  --paper: #fff;
+  --lit-mark: #96919a;
+  --hollow-mark: #7d7683;
+  --glass-a: rgb(255 255 255 / 0.9);
+  --glass-b: rgb(238 235 243 / 0.94);
+  --glass-edge: rgb(105 101 143 / 0.34);
+  --glass-sheen: rgb(255 255 255 / 0.95);
+  --glass-smudge: rgb(146 142 179 / 0.3);
+  --glass-streak: rgb(255 255 255 / 0.75);
+  --disc: color-mix(in oklab, var(--fear) 16%, #fff);
+  --disc-line: color-mix(in oklab, var(--fear) 62%, #fff);
+  --wash-strength: 0.3;
+
+  --nine: 0.98;
+  --pitch: 15px;
+  --world: 840px;
+  /* Where the line stands inside the view, and how far the days have slid. */
+  --slid: calc(var(--f) * (100cqw - var(--world)));
+  --x: calc((var(--d) + var(--nine)) * var(--pitch) + var(--slid));
+  --ribbon: 168px;
+  --row: 60px;
+  --track-top: 23px;
+  --ruler: 56px;
+  --move: 260ms;
+
+  container: murmur / inline-size;
+  display: flow-root;
+  margin-inline: -12px;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--well);
+}
+:global([data-theme="dark"]) .panel {
+  --calm: #8fae85;
+  --calm-deep: #b3cfa8;
+  --optimism: #dda073;
+  --optimism-deep: #f0bd96;
+  --hype: #cf8197;
+  --hype-deep: #f0a9bb;
+  --fear: #8b86b8;
+  --fear-deep: #bab5e3;
+  --river-face: #5d5766;
+  --river-deep: #433e4c;
+  --paper: #1d1923;
+  --lit-mark: #8f8898;
+  --hollow-mark: #a39bab;
+  --glass-a: rgb(58 52 70 / 0.94);
+  --glass-b: rgb(43 38 53 / 0.97);
+  --glass-edge: rgb(210 204 240 / 0.3);
+  --glass-sheen: rgb(255 255 255 / 0.2);
+  --glass-smudge: rgb(146 142 179 / 0.26);
+  --glass-streak: rgb(255 255 255 / 0.055);
+  --disc: #4b465f;
+  --disc-line: #8d88ad;
+  --wash-strength: 0.2;
+}
+.panel[data-mood="calm"] {
+  --mood: var(--calm);
+  --mood-deep: var(--calm-deep);
+}
+.panel[data-mood="optimism"] {
+  --mood: var(--optimism);
+  --mood-deep: var(--optimism-deep);
+}
+.panel[data-mood="hype"] {
+  --mood: var(--hype);
+  --mood-deep: var(--hype-deep);
+}
+.panel[data-mood="fear"] {
+  --mood: var(--fear);
+  --mood-deep: var(--fear-deep);
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 14px 16px;
+  border-radius: 21px;
+  background: var(--paper);
+  box-shadow: var(--shadow-tile);
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  background: var(--mood);
+  opacity: var(--wash-strength);
+  mask-image: radial-gradient(75% 90% at 0% 22%, #000, transparent 78%);
+  transition: background-color 400ms ease;
+}
+
+/* Heading */
+.head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 2px 12px;
+  margin-bottom: 14px;
+}
+.small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.mood {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.when {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.sample {
+  grid-area: 1 / 2;
+  padding: 3px 10px;
+  border: 1px dashed var(--wire);
+  border-radius: 99px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@container murmur (max-width: 320px) {
+  .mood {
+    font-size: 27px;
+  }
+  .sample {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+
+/* Stage. One view that clips the days, with the words laid over it. */
+.stage {
+  position: relative;
+}
+.input {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.view {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  height: calc(var(--ribbon) + 4 * var(--row) + var(--ruler));
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 18px);
+}
+.world {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform: translateX(var(--slid));
+  transition: transform var(--move) var(--ease-out-soft);
+}
+.stage[data-dragging] {
+  --move: 90ms;
+}
+.rules i {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px dashed var(--line);
+}
+
+/* Ribbon */
+.ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--ribbon);
+  overflow: visible;
+  clip-path: inset(-12px calc(var(--world) - (var(--d) + var(--nine)) * var(--pitch)) -12px 0);
+  transition: clip-path var(--move) var(--ease-out-soft);
+}
+.shadow {
+  fill: var(--river-deep);
+  opacity: 0.34;
+  transform: translateY(6px);
+  filter: blur(6px);
+}
+.river {
+  fill: var(--river-face);
+}
+.riverDeep,
+.tintDeep {
+  fill: none;
+  stroke-width: 20;
+  opacity: 0.55;
+}
+.riverDeep {
+  stroke: var(--river-deep);
+}
+.tint {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.tint[data-tint="calm"] {
+  --tone: var(--calm);
+  --tone-deep: var(--calm-deep);
+}
+.tint[data-tint="optimism"] {
+  --tone: var(--optimism);
+  --tone-deep: var(--optimism-deep);
+}
+.tint[data-tint="hype"] {
+  --tone: var(--hype);
+  --tone-deep: var(--hype-deep);
+}
+.tint[data-tint="fear"] {
+  --tone: var(--fear);
+  --tone-deep: var(--fear-deep);
+}
+.panel[data-mood="calm"] [data-tint="calm"],
+.panel[data-mood="optimism"] [data-tint="optimism"],
+.panel[data-mood="hype"] [data-tint="hype"],
+.panel[data-mood="fear"] [data-tint="fear"] {
+  opacity: 1;
+}
+.tintFace {
+  fill: var(--tone);
+}
+.tintDeep {
+  stroke: var(--tone-deep);
+}
+:global([data-theme="dark"]) .tintDeep {
+  stroke: color-mix(in oklab, var(--tone) 48%, #1d1923);
+  opacity: 0.7;
+}
+.ribbonLight,
+.thread,
+.shine {
+  fill: none;
+  stroke: var(--white);
+}
+.ribbonLight {
+  stroke-width: 10;
+  opacity: 0.36;
+}
+.thread {
+  stroke-width: 1;
+  opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.shine {
+  stroke-width: 1.4;
+  opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+:global([data-theme="dark"]) .ribbonLight {
+  opacity: 0.16;
+}
+:global([data-theme="dark"]) .thread {
+  opacity: 0.28;
+}
+:global([data-theme="dark"]) .shine {
+  opacity: 0.5;
+}
+
+/* What each source had to say, on the day it happened */
+.marks {
+  position: absolute;
+  inset: var(--ribbon) 0 auto;
+}
+.track {
+  position: relative;
+  height: var(--row);
+}
+.track svg {
+  position: absolute;
+  top: var(--track-top);
+  left: 0;
+  transition: clip-path var(--move) var(--ease-out-soft);
+}
+.track {
+  --known: calc((var(--d) + 1 - var(--late)) * var(--pitch));
+}
+.hollowMarks {
+  fill: none;
+  stroke: var(--hollow-mark);
+  stroke-width: 1.5;
+  clip-path: inset(0 calc(var(--world) - (var(--d) + 1) * var(--pitch)) 0 var(--known));
+}
+.litMarks {
+  fill: var(--lit-mark);
+  stroke: var(--lit-mark);
+  opacity: 0.72;
+  clip-path: inset(0 calc(var(--world) - var(--known) + var(--pitch)) 0 0);
+}
+.newMarks {
+  fill: var(--mood-deep);
+  stroke: var(--mood-deep);
+  clip-path: inset(0 calc(var(--world) - var(--known)) 0 calc(var(--known) - var(--pitch)));
+}
+/* Months lie much further back than days, so they queue up from the edge: in use, waiting, still going. */
+.months {
+  position: absolute;
+  top: calc(var(--ribbon) + 3 * var(--row) + var(--track-top));
+  left: 0;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  width: var(--x);
+  transition: width var(--move) var(--ease-out-soft);
+}
+.months span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 28px;
+  padding-inline: 10px;
+  border: 1.4px dashed var(--hollow-mark);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.months span:last-child {
+  flex: 1 0 60px;
+  margin-right: -14px;
+}
+.months .newest {
+  gap: 2px;
+  padding-inline: 5px 10px;
+  border: 1px solid var(--mood-deep);
+  background: color-mix(in oklab, var(--mood) 45%, var(--paper));
+  color: var(--ink);
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease;
+}
+
+/* Days */
+.days {
+  top: auto;
+  height: var(--ruler);
+}
+.ticks {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  fill: none;
+  stroke: var(--wire);
+}
+.days span {
+  position: absolute;
+  top: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* The wall */
+.glass {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  bottom: var(--ruler);
+  left: 0;
+  container-type: inline-size;
+  clip-path: inset(-20px 0 -20px -20px);
+  width: calc(100cqw - var(--x));
+  margin-left: auto;
+  border-radius: 4px 14px 14px 4px;
+  background:
+    linear-gradient(112deg, transparent 22%, var(--glass-streak) 22.3%, transparent 40%, transparent 47%, var(--glass-streak) 47.2%, transparent 55%),
+    linear-gradient(115deg, var(--glass-a), var(--glass-b) 60%, var(--glass-a));
+  box-shadow:
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 1px 0 1px var(--glass-sheen),
+    -10px 0 22px -10px rgb(28 24 34 / 0.24);
+  transition: width var(--move) var(--ease-out-soft);
+  animation: shut 460ms 120ms var(--ease-out-soft) backwards;
+}
+@keyframes shut {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+.smudge {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 16% at 60% 19%, var(--glass-smudge), transparent),
+    radial-gradient(60% 12% at 30% 30%, var(--glass-smudge), transparent);
+}
+.sheet {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 26px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(to right, var(--glass-sheen), transparent 70%);
+  box-shadow: inset 1px 0 0 var(--glass-edge);
+  opacity: 0.8;
+}
+.sheet:nth-of-type(3) {
+  left: 9px;
+  opacity: 0.5;
+}
+.sheet:nth-of-type(4) {
+  left: 18px;
+  opacity: 0.28;
+}
+.etched {
+  position: absolute;
+  top: calc(var(--ribbon) * 0.5);
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nexts {
+  position: absolute;
+  top: calc(var(--ribbon) + 10px + var(--track-top) / 2);
+  left: 34px;
+  display: none;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nexts li {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+}
+.nexts li span:first-child {
+  display: none;
+}
+@container (min-width: 150px) {
+  .etched {
+    display: flex;
+  }
+}
+@container (min-width: 136px) {
+  .nexts {
+    display: block;
+  }
+}
+@container (min-width: 256px) {
+  .nexts li span:first-child {
+    display: block;
+  }
+  .nexts li span:last-child {
+    display: none;
+  }
+}
+.line {
+  position: absolute;
+  top: -10px;
+  bottom: calc(var(--ruler) - 8px);
+  left: -0.75px;
+  width: 1.5px;
+  background: var(--ink);
+  transform: translateX(var(--x));
+  transition: transform var(--move) var(--ease-out-soft);
+}
+.bead {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--white);
+  border-radius: 50%;
+  background: var(--mood-deep);
+  box-shadow: 0 1px 4px rgb(28 24 34 / 0.35);
+  transform: translate(var(--x), calc(var(--y) * var(--ribbon)));
+  transition:
+    transform var(--move) var(--ease-out-soft),
+    background-color 400ms ease;
+}
+:global([data-theme="dark"]) .bead {
+  border-color: var(--paper);
+  background: var(--mood-deep);
+}
+.pill {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 142px;
+  height: 44px;
+  padding-inline: 11px;
+  border-radius: 99px;
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px -10px rgb(28 24 34 / 0.6);
+  transform: translateX(calc(clamp(71px, var(--x), 100cqw - 71px) - 71px));
+  transition: transform var(--move) var(--ease-out-soft);
+}
+.pill svg {
+  opacity: 0.6;
+}
+.input:focus-visible ~ .view .pill {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Words over the view */
+.lanes,
+.names {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  pointer-events: none;
+}
+.lanes {
+  top: 0;
+  height: var(--ribbon);
+  font-size: 12px;
+  color: var(--muted);
+}
+.lanes li {
+  position: absolute;
+  transform: translateY(-50%);
+  text-shadow:
+    0 0 3px var(--paper),
+    0 0 6px var(--paper),
+    0 0 6px var(--paper);
+}
+.lanes li[data-on] {
+  font-weight: 600;
+  color: var(--ink);
+}
+.names {
+  top: var(--ribbon);
+}
+.names li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: var(--row);
+  white-space: nowrap;
+}
+.name {
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow:
+    0 0 3px var(--paper),
+    0 0 6px var(--paper);
+}
+.upTo {
+  display: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The locked year */
+.vault {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 10px 0;
+  border-top: 1px dashed var(--wire);
+  text-align: left;
+}
+.jar {
+  display: block;
+  width: 62px;
+  height: auto;
+  overflow: visible;
+}
+.face {
+  stop-color: var(--jar);
+}
+.deep {
+  stop-color: var(--jar-deep);
+}
+.light {
+  stop-color: #fff;
+}
+.panel {
+  --jar: #928eb3;
+  --jar-deep: #69658f;
+}
+.lid {
+  fill: color-mix(in oklab, var(--jar) 45%, #fff);
+  stroke: #fff;
+  stroke-width: 0.7;
+}
+.disc {
+  fill: var(--disc);
+}
+.discTop {
+  fill: color-mix(in oklab, var(--disc) 80%, #fff);
+  stroke: var(--disc-line);
+  stroke-width: 0.5;
+}
+.gleam {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+.seal {
+  fill: #fbfafd;
+  stroke: color-mix(in oklab, var(--jar) 60%, #fff);
+  stroke-width: 0.6;
+}
+.lock {
+  fill: #17161a;
+}
+.lock path {
+  fill: none;
+  stroke: #17161a;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+.lock path:last-child {
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+.shut {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.knocked .jar {
+  transform-origin: 50% 92%;
+  animation: rattle 440ms ease-out;
+}
+@keyframes rattle {
+  15% {
+    transform: rotate(-2.2deg);
+  }
+  38% {
+    transform: rotate(1.7deg);
+  }
+  60% {
+    transform: rotate(-0.9deg);
+  }
+  80% {
+    transform: rotate(0.4deg);
+  }
+}
+
+/* The same evening in words */
+.readout {
+  display: grid;
+  gap: 22px;
+  padding: 22px 14px 18px;
+}
+.readout h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.readout ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.readout li {
+  display: grid;
+  grid-template-columns: 11px 1fr;
+  gap: 11px;
+}
+.lit,
+.hollow {
+  width: 11px;
+  height: 11px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+.lit {
+  background: var(--mood-deep);
+  transition: background-color 400ms ease;
+}
+.hollow {
+  border: 1.4px solid var(--hollow-mark);
+}
+
+/* Room for the words to stand beside the days */
+@container murmur (min-width: 580px) {
+  .tile {
+    padding: 22px 22px 20px;
+  }
+  .head {
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .when {
+    grid-column: auto;
+    flex-direction: column;
+    line-height: 1.4;
+    padding-bottom: 2px;
+  }
+  .sample {
+    grid-area: auto;
+    align-self: start;
+  }
+  .stage {
+    --ribbon: 206px;
+    --row: 48px;
+    --track-top: 8px;
+    padding-left: 138px;
+  }
+  .lanes {
+    font-size: 14px;
+  }
+  .names li {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .name {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .upTo {
+    display: block;
+  }
+  .nexts {
+    top: calc(var(--ribbon) + 10px);
+    left: 38px;
+  }
+  .readout {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 32px;
+    padding: 26px 24px 22px;
+  }
+}
+@container murmur (min-width: 580px) and (max-width: 899.9px) {
+  .vault {
+    width: calc(100% + 138px);
+    margin-left: -138px;
+  }
+}
+/* And for the jar to stand at the end of them */
+@container murmur (min-width: 900px) {
+  .panel > .tile {
+    padding-right: 16px;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 158px;
+    gap: 20px;
+  }
+  .vault {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    margin: -10px 0 8px;
+    padding: 0 0 6px;
+    border: 0;
+    border-radius: 16px;
+    background: radial-gradient(90% 60% at 50% 38%, color-mix(in oklab, var(--jar) 34%, transparent), transparent), color-mix(in oklab, var(--jar) 9%, var(--paper));
+    text-align: center;
+  }
+  .jar {
+    width: 118px;
+  }
+}
+@media (min-width: 640px) {
+  .panel {
+    margin-inline: 0;
+  }
+}
+/* On a phone the mood names sit over the chart, so the ribbon fades in after them. */
+@container murmur (max-width: 579.9px) {
+  .lens:not(.days) {
+    mask-image: linear-gradient(to right, transparent 34px, #000 92px), linear-gradient(to right, transparent, #000 18px);
+    mask-repeat: no-repeat;
+    mask-size: 100% calc(var(--ribbon) + 10px), 100% 100%;
+    mask-position: 0 0, 0 calc(var(--ribbon) + 10px);
+  }
+}
+/* A date on its way out fades instead of being cut. */
+.days {
+  mask-image: linear-gradient(to right, transparent 16px, #000 52px);
+}

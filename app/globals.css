@@ -204,31 +204,6 @@ html.lenis body {
   opacity: 0;
 }
 
-/* Signal running along a line, used by the diagrams and the nodes graphic. */
-@keyframes signal {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.signal {
-  stroke-dasharray: 1;
-  animation: signal var(--signal-time, 380ms) var(--ease-out-soft) backwards;
-  animation-delay: var(--signal-delay, 0ms);
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.97);
-  }
-}
-.arrive {
-  animation: arrive 380ms var(--ease-out-soft) backwards;
-  animation-delay: var(--signal-delay, 0ms);
-}
-
 /* Set by useOnScreen. Anything animated rests while nobody can see it. */
 [data-offscreen],
 [data-offscreen] * {

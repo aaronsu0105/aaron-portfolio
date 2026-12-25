@@ -6,7 +6,8 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Project, ProjectLink } from "@/content/projects";
 import { Copy } from "@/components/ui/Copy";
-import { FlowDiagram } from "@/components/projects/FlowDiagram";
+import { Gallery } from "@/components/projects/Gallery";
+import { howItWorks } from "@/components/projects/how";
 import { icons } from "@/components/ui/icons";
 import { Badge, ProjectArt, Tags } from "@/components/projects/ProjectArt";
 import { useShell } from "@/components/projects/CaseStudyProvider";
@@ -58,6 +59,7 @@ export function CaseStudy({ project }: { project: Project }) {
   const { close } = useShell();
   const scroller = useRef<HTMLDivElement>(null);
   const { caseStudy: study } = project;
+  const How = howItWorks[project.id];
   const [settled, setSettled] = useState(false);
   const leaving = !useIsPresent();
   const phone = usePhone();
@@ -188,14 +190,14 @@ export function CaseStudy({ project }: { project: Project }) {
                 {study.built.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
-                {study.shot && <Screenshot {...study.shot} />}
               </Part>
-              <section className="flex flex-col gap-5 border-t border-line pt-7">
-                <h3 className="text-xl font-medium tracking-tight">How it works</h3>
-                {study.flows.map((flow) => (
-                  <FlowDiagram key={flow.label} flow={flow} />
-                ))}
-              </section>
+              {study.gallery && <Gallery project={project} gallery={study.gallery} />}
+              {How && (
+                <section className="flex flex-col gap-5 border-t border-line pt-7">
+                  <h3 className="text-xl font-medium tracking-tight">How it works</h3>
+                  <How />
+                </section>
+              )}
               <Part title="Hard parts">
                 {study.hardParts.map((part) => (
                   <div key={part.body}>
@@ -260,14 +262,4 @@ function linkLook(link: ProjectLink, all: ProjectLink[]) {
   if (link.primary === "desktop") return "max-md:pill-light md:pill-dark";
   if (link.primary) return "pill-dark";
   return all.some((l) => l.primary === "desktop") ? "max-md:pill-dark md:pill-light" : "pill-light";
-}
-
-function Screenshot({ phone, ...wide }: NonNullable<Project["caseStudy"]["shot"]>) {
-  const look = "mt-1 h-auto w-full rounded-2xl border border-line";
-  return (
-    <>
-      <Image {...wide} alt={wide.alt} sizes="620px" className={`${look} ${phone ? "max-md:hidden" : ""}`} />
-      {phone && <Image {...phone} alt={phone.alt} sizes="90vw" className={`${look} md:hidden`} />}
-    </>
-  );
 }

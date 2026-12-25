@@ -50,7 +50,8 @@ export function ProjectArt({
             height={image.height}
             alt={image.alt}
             loading={eager ? "eager" : "lazy"}
-            sizes="(max-width: 768px) 80vw, 600px"
+            quality={90}
+            sizes="(max-width: 768px) 90vw, 900px"
             className="size-full"
           />
         </motion.div>

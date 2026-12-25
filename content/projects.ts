@@ -5,21 +5,26 @@
  * To add another project:
  *   1. Drop an icon (and any screenshots) in public/projects.
  *   2. Copy a block below and change the words.
- *   3. If it should be in the skills graphic, give it a hub in content/skills.ts.
+ *   3. Draw its "How it works" in components/projects/how and list it in how/index.tsx.
+ *   4. If it should be in the skills graphic, give it a hub in content/skills.ts.
  *
  * Anything still unknown is written as [PLACEHOLDER: what is missing].
  * The site highlights those so they are hard to miss.
  */
 
-type Shot = { src: string; width: number; height: number; alt: string };
+export type Shot = { src: string; width: number; height: number; alt: string };
 
-export type FlowStep = { label: string; icon: IconName };
-
-export type Flow =
-  /** Something goes in, something comes out. */
-  | { label: string; inputs: FlowStep[]; core: FlowStep; outputs: FlowStep[] }
-  /** Parts that belong to one thing, in no order. Four of them, two on each side. */
-  | { label: string; core: FlowStep; parts: [FlowStep, FlowStep, FlowStep, FlowStep] };
+/** The big screenshots in a case study. */
+export type Gallery = {
+  /** "window" shows one wide screen after another, "phones" stands phone screens side by side. */
+  kind: "window" | "phones";
+  shots: (Shot & {
+    /** A line under the picture. */
+    caption: string;
+    /** Taken at phone width, so the words stay readable on a phone. */
+    phone?: Shot;
+  })[];
+};
 
 export type ArtImage = {
   src: string;
@@ -39,28 +44,7 @@ export type ProjectLink = {
   primary?: boolean | "desktop";
 };
 
-export type IconName =
-  | "file"
-  | "calendar"
-  | "exam"
-  | "brain"
-  | "chat"
-  | "practice"
-  | "bank"
-  | "wallet"
-  | "card"
-  | "budget"
-  | "group"
-  | "play"
-  | "server"
-  | "check"
-  | "download"
-  | "globe"
-  | "link"
-  | "news"
-  | "trend"
-  | "mood"
-  | "lab";
+export type IconName = "play" | "download" | "globe" | "link";
 
 export type Project = {
   id: string;
@@ -79,9 +63,7 @@ export type Project = {
     lead: string;
     problem: string;
     built: string[];
-    /** Optional second screenshot under "What I built". */
-    shot?: Shot & { /** A closer crop, so the words stay readable on a phone. */ phone?: Shot };
-    flows: Flow[];
+    gallery?: Gallery;
     hardParts: { title?: string; body: string }[];
     status: string;
     next: string[];
@@ -104,24 +86,26 @@ export const projects: Project[] = [
     short: "Study app",
     summary:
       "A study brain for your courses. It connects your documents, assignment dates and exams, then helps you practise.",
+    badge: "Work in progress",
     status: "Free on Windows and the web",
     tags: ["Tauri", "React", "TypeScript", "Python"],
     art: {
       tint: "var(--art-nota)",
       images: [
         {
-          src: "/projects/nota-day.webp",
-          width: 1188,
-          height: 698,
-          alt: "Nota showing what to study today, with a countdown to an exam",
-          className: "left-[5%] top-[9%] w-[78%] max-w-[560px] sm:top-[11%] sm:w-[60%] rounded-[18px] shadow-art",
+          src: "/projects/nota-week.webp",
+          width: 2408,
+          height: 1617,
+          alt: "Nota's week calendar with classes, study blocks and due dates coloured by course",
+          className:
+            "left-[5%] top-[9%] w-[80%] max-w-[660px] sm:top-[10%] sm:w-[62%] rounded-[14px] sm:rounded-[18px] shadow-art",
         },
         {
-          src: "/projects/nota-mascot.webp",
-          width: 341,
-          height: 420,
-          alt: "Nota's study buddy, a small felt character with a sprout on its head",
-          className: "right-[3%] bottom-[-3%] h-[42%] w-auto sm:right-[6%] sm:bottom-[-4%] sm:h-[82%]",
+          src: "/projects/nota-buddy.webp",
+          width: 489,
+          height: 575,
+          alt: "Nota's study buddy, a small felt character",
+          className: "right-[3%] bottom-[-3%] h-[46%] w-auto sm:h-[72%] md:right-[5%]",
         },
       ],
     },
@@ -131,33 +115,50 @@ export const projects: Project[] = [
       built: [
         "Nota is an AI study app. It combines document Q&A with active practice, so you can ask about your material and then test yourself on it.",
       ],
-      shot: {
-        src: "/projects/nota-chat.webp",
-        width: 1100,
-        height: 618,
-        alt: "Nota's home screen, with what's coming up, next steps and things worth a look today",
-        phone: {
-          src: "/projects/nota-chat-phone.webp",
-          width: 712,
-          height: 772,
-          alt: "Nota's home screen saying good evening, with three next steps for the week",
-        },
+      gallery: {
+        kind: "window",
+        shots: [
+          {
+            src: "/projects/nota-week.webp",
+            width: 2408,
+            height: 1617,
+            alt: "Nota's week calendar with classes, study blocks and due dates coloured by course, using sample data",
+            caption: "The whole week in one place. Sample data.",
+            phone: {
+              src: "/projects/nota-week-phone.webp",
+              width: 1170,
+              height: 1650,
+              alt: "Close up of Nota's week calendar with classes, study blocks and due dates coloured by course, using sample data",
+            },
+          },
+          {
+            src: "/projects/nota-map.webp",
+            width: 2408,
+            height: 1462,
+            alt: "Nota's Map, a small island with flags for a quiz in 2 days and a midterm in 9, using sample data",
+            caption: "The semester as an island",
+            phone: {
+              src: "/projects/nota-map-phone.webp",
+              width: 1170,
+              height: 972,
+              alt: "Close up of Nota's Map, a small island with flags for a quiz in 2 days and a midterm in 9, using sample data",
+            },
+          },
+          {
+            src: "/projects/nota-grades.webp",
+            width: 2408,
+            height: 1737,
+            alt: "Nota's Grades page, 87% so far and the mark needed to finish with 80%, using sample data",
+            caption: "What you need on everything left",
+            phone: {
+              src: "/projects/nota-grades-phone.webp",
+              width: 1170,
+              height: 649,
+              alt: "Close up of Nota's Grades page, 87% so far and the mark needed to finish with 80%, using sample data",
+            },
+          },
+        ],
       },
-      flows: [
-        {
-          label: "From course material to practice",
-          inputs: [
-            { label: "Documents", icon: "file" },
-            { label: "Assignment dates", icon: "calendar" },
-            { label: "Exams", icon: "exam" },
-          ],
-          core: { label: "Study brain", icon: "brain" },
-          outputs: [
-            { label: "Document Q&A", icon: "chat" },
-            { label: "Active practice", icon: "practice" },
-          ],
-        },
-      ],
       hardParts: [
         {
           title: "Keeping it free to run",
@@ -165,7 +166,8 @@ export const projects: Project[] = [
         },
       ],
       status: "Nota is a free Windows download. There is also a web app you can try without signing in.",
-      next: ["A calendar first redesign"],
+      // Left empty, this part stays off the page.
+      next: [],
       links: [
         { label: "Open the web app", href: "https://aaronsu0105.github.io/nota/app/", icon: "globe" },
         { label: "Nota website", href: "https://aaronsu0105.github.io/nota/", icon: "link" },
@@ -186,17 +188,35 @@ export const projects: Project[] = [
     short: "Finance app",
     summary:
       "Bank sync, budgeting, a card rewards optimizer and group expense splitting, with about 330 Rust unit tests.",
+    badge: "Work in progress",
     status: "Closed internal testing",
     tags: ["Tauri", "React", "TypeScript", "Rust", "Firebase"],
     art: {
       tint: "var(--art-tally)",
       images: [
         {
-          src: "/projects/tally-ring.webp",
-          width: 760,
-          height: 718,
-          alt: "Tally's spending plan screen with a ring chart of the month by category",
-          className: "inset-x-0 top-[8%] mx-auto h-[84%] w-auto rounded-[20px] shadow-art",
+          src: "/projects/tally-wallet.webp",
+          width: 1170,
+          height: 2532,
+          alt: "Tally's wallet with a sample debit card",
+          className:
+            "left-[4%] top-[20%] w-[37%] rounded-[16px] sm:left-[9%] sm:top-[19%] sm:w-[25%] sm:rounded-[24px] shadow-art",
+        },
+        {
+          src: "/projects/tally-goals.webp",
+          width: 1170,
+          height: 2532,
+          alt: "Tally's savings goals with sample amounts",
+          className:
+            "right-[4%] top-[20%] w-[37%] rounded-[16px] sm:right-[9%] sm:top-[19%] sm:w-[25%] sm:rounded-[24px] shadow-art",
+        },
+        {
+          src: "/projects/tally-plan-dark.webp",
+          width: 1170,
+          height: 2532,
+          alt: "Tally's spending ring in dark mode, with sample data",
+          className:
+            "left-[31%] top-[7%] w-[38%] rounded-[18px] sm:left-[36.5%] sm:top-[8%] sm:w-[27%] sm:rounded-[26px] shadow-art",
         },
       ],
     },
@@ -207,24 +227,32 @@ export const projects: Project[] = [
         "It's Tauri, React and TypeScript, with a Rust backend, about 330 Rust unit tests and Firebase Cloud Functions.",
         "Bank sync goes through Plaid. Subscriptions are verified server side with Google Play Billing.",
       ],
-      flows: [
-        {
-          label: "What's inside Tally",
-          core: { label: "Tally", icon: "wallet" },
-          parts: [
-            { label: "Plaid bank sync", icon: "bank" },
-            { label: "Budgeting", icon: "budget" },
-            { label: "Card rewards optimizer", icon: "card" },
-            { label: "Group expense splitting", icon: "group" },
-          ],
-        },
-        {
-          label: "Checking a subscription",
-          inputs: [{ label: "Google Play Billing", icon: "play" }],
-          core: { label: "Server side check", icon: "server" },
-          outputs: [{ label: "Subscription verified", icon: "check" }],
-        },
-      ],
+      gallery: {
+        kind: "phones",
+        shots: [
+          {
+            src: "/projects/tally-home.webp",
+            width: 1170,
+            height: 2532,
+            alt: "Tally's home screen with sample data, $1,009.27 spent this month and $305.73 left of the limits",
+            caption: "The month at a glance",
+          },
+          {
+            src: "/projects/tally-plan.webp",
+            width: 1170,
+            height: 2532,
+            alt: "Tally's spending screen with sample data, a ring chart of October by category",
+            caption: "Where it all went",
+          },
+          {
+            src: "/projects/tally-split.webp",
+            width: 1170,
+            height: 2532,
+            alt: "Tally's split screen with sample data, showing what Priya, Leo and Sam owe",
+            caption: "Who owes whom",
+          },
+        ],
+      },
       hardParts: [
         {
           title: "Getting the money right",
@@ -242,7 +270,7 @@ export const projects: Project[] = [
     name: "Murmur",
     icon: "/projects/murmur-icon.svg",
     kind: "Market mood app",
-    short: "Market mood",
+    short: "Market app",
     summary:
       "Reads the mood of the market, from calm to hype to fear, and tests whether that mood says anything about prices. You can practise trades with pretend money.",
     badge: "Work in progress",
@@ -252,19 +280,18 @@ export const projects: Project[] = [
       tint: "var(--art-murmur)",
       images: [
         {
-          src: "/projects/murmur-mood.webp",
-          width: 1400,
-          height: 571,
-          alt: "Murmur's crowd mood chart, a ribbon moving between calm, optimism, hype and fear, using sample data",
-          className:
-            "left-[4%] inset-y-0 my-auto h-fit w-[76%] max-w-[840px] rounded-[14px] sm:rounded-[18px] shadow-art",
+          src: "/projects/murmur-crowd-mood.webp",
+          width: 2400,
+          height: 1011,
+          alt: "Murmur's crowd mood card reading Optimism, with a ribbon moving between calm, optimism, hype and fear, using sample data",
+          className: "left-[4%] inset-y-0 my-auto h-fit w-[56%] sm:w-[65%] rounded-[14px] sm:rounded-[18px] shadow-art",
         },
         {
-          src: "/projects/murmur-phone.webp",
-          width: 600,
-          height: 1298,
-          alt: "Murmur's opening screen on a phone, saying hear what the market feels and coming soon",
-          className: "right-[5%] inset-y-0 my-auto h-[86%] w-auto rounded-[14px] sm:rounded-[22px] shadow-art",
+          src: "/projects/murmur-fear-phone.webp",
+          width: 1170,
+          height: 2532,
+          alt: "Murmur on a phone, looking back at a day of fear, using sample data",
+          className: "right-[4%] top-[20%] w-[33%] sm:w-[24%] rounded-[14px] sm:rounded-[26px] shadow-art",
         },
       ],
     },
@@ -276,33 +303,37 @@ export const projects: Project[] = [
         "The app is Next.js and TypeScript, with a Python and FastAPI backend, a PostgreSQL database, and models built with scikit-learn and LightGBM.",
         "It has a crowd mood chart, practice trades with pretend money, a trade journal that can't be edited, and a Model lab that shows the real results, good or bad.",
       ],
-      shot: {
-        src: "/projects/murmur-lab.webp",
-        width: 1300,
-        height: 835,
-        alt: "Murmur's Model lab, comparing each model with the usual rate. Most ranges touch the middle line, so there is no clear difference",
-        phone: {
-          src: "/projects/murmur-lab-phone.webp",
-          width: 712,
-          height: 1217,
-          alt: "Murmur's Model lab on a phone, comparing each model with the usual rate",
-        },
+      gallery: {
+        kind: "window",
+        shots: [
+          {
+            src: "/projects/murmur-market.webp",
+            width: 2400,
+            height: 1800,
+            alt: "Murmur's Market page with mood, index and chatter cards, using sample data",
+            caption: "The whole market on one screen. Sample data.",
+            phone: {
+              src: "/projects/murmur-market-phone.webp",
+              width: 1170,
+              height: 2250,
+              alt: "The top of Murmur's Market page on a phone, using sample data",
+            },
+          },
+          {
+            src: "/projects/murmur-results.webp",
+            width: 2400,
+            height: 1940,
+            alt: "Murmur's Model lab. Most ranges touch the usual rate, beside a locked jar for the final test year",
+            caption: "Real results, with no clear winner. The final test year stays locked.",
+            phone: {
+              src: "/projects/murmur-results-phone.webp",
+              width: 1170,
+              height: 3165,
+              alt: "Murmur's Model lab on a phone. Most ranges touch the usual rate, above a locked jar for the final test year",
+            },
+          },
+        ],
       },
-      flows: [
-        {
-          label: "From crowd noise to a mood",
-          inputs: [
-            { label: "News and attention", icon: "news" },
-            { label: "Prices", icon: "trend" },
-            { label: "Economic data", icon: "bank" },
-          ],
-          core: { label: "Mood and models", icon: "mood" },
-          outputs: [
-            { label: "Crowd mood", icon: "brain" },
-            { label: "Tested results", icon: "lab" },
-          ],
-        },
-      ],
       hardParts: [
         {
           title: "Not peeking at the future",

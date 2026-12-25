@@ -36,29 +36,35 @@ const edges = hubs.flatMap((hub) =>
   }),
 );
 
-/** Half the icon, and where the name under it ends. In px, measured from the hub's centre. */
+/** Half the icon, where the name under it ends, and half a skill's label. In px. */
 const SIDE = 30;
 const FOOT = 70;
+const CHIP = 16;
+/** Labels are a little smaller on the smallest phones. */
+const half = (skill: Skill, board: number) => skill.label.length * (board < 280 ? 2.85 : 3.3) + (board < 280 ? 6 : 9);
 
 /**
- * Lines leave an app from its side or from under its name, always from the
- * same spot, then ease apart. Nothing starts in a corner or cuts a label.
+ * Tools the apps share reach down into the top of each one, always at the same
+ * spots, so lines never touch. An app's own skills hang straight under it.
+ * Every path starts at the app.
  */
 function curve(hub: Hub, skill: Skill, [w, h]: [number, number]) {
   const [hx, hy, sx, sy] = [(hub.x * w) / 100, (hub.y * h) / 100, (skill.x * w) / 100, (skill.y * h) / 100];
   const point = (...n: number[]) => n.map((v) => v.toFixed(1)).join(" ");
-  if (!hub.icon || Math.abs(hub.x - skill.x) < 2) return `M${point(hx, hy)}L${point(sx, sy)}`;
-  if (Math.abs(hub.x - skill.x) > 20) {
-    // Rise close to the app and stop at the label's edge, so no line runs behind another label.
-    const way = Math.sign(sx - hx);
-    const x = hx + way * SIDE;
-    const end = sx - way * (skill.label.length * 3.3 + 8);
-    const turn = x + (end - x) * 0.4;
-    return `M${point(x, hy)}C${point(turn, hy, turn, sy, end, sy)}`;
+  const way = Math.sign(sx - hx);
+  if (!hub.icon) {
+    // The goal at the bottom: from the side when level with it, from above otherwise.
+    if (skill.y === hub.y) return `M${point(hx, hy)}L${point(sx - way * half(skill, w), sy)}`;
+    const [x, top, end] = [hx + way * 22, hy - CHIP, sy + CHIP];
+    return `M${point(x, top)}C${point(x, (top + end) / 2, sx, (top + end) / 2, sx, end)}`;
   }
-  const y = hy + FOOT;
-  const half = (y + sy) / 2;
-  return `M${point(hx, y)}C${point(hx, half, sx, half, sx, sy)}`;
+  if (skill.y > hub.y) return `M${point(hx, hy + FOOT)}L${point(sx, sy - CHIP)}`;
+  const top = hy - SIDE;
+  if (Math.abs(sx - hx) < 1) return `M${point(hx, top)}L${point(sx, sy + CHIP)}`;
+  // The top row lands in the middle of the icon, a tool shared by two lands beside it.
+  const x = hx + (hub.x === 50 || skill.x !== 50 ? way * 11 : 0);
+  const end = sx - way * half(skill, w);
+  return `M${point(x, top)}C${point(x, sy + (top - sy) * 0.3, x + (end - x) * 0.3, sy, end, sy)}`;
 }
 
 const list = new Intl.ListFormat("en-CA", { type: "conjunction" });
@@ -70,8 +76,10 @@ function caption(id: string) {
   const skill = skills.find((s) => s.id === id)!;
   const usedIn = projectHubs.filter((h) => h.skills.includes(id)).map((h) => hubs.find((x) => x.id === h.id)!.name);
   if (usedIn.length === 0) return skill.note ?? skill.label;
-  const heads = heading.skills.includes(id) ? ` It's part of ${heading.name} too.` : "";
-  return `${skill.label} is in ${list.format(usedIn)}.${heads}`;
+  const heads = heading.skills.includes(id) ? ` ${skill.plural ? "They're" : "It's"} part of ${heading.name} too.` : "";
+  const where =
+    usedIn.length === projectHubs.length ? `all ${usedIn.length === 3 ? "three" : usedIn.length}` : list.format(usedIn);
+  return `${skill.says ?? skill.label} ${skill.plural ? "are" : "is"} in ${where}.${heads}`;
 }
 
 /** Starts with the words on the button, so voice control finds it. */
@@ -125,7 +133,7 @@ export function NodeGraph() {
 
       <div
         ref={board}
-        className="relative my-3 min-h-[340px] flex-1"
+        className="relative my-3 min-h-[440px] flex-1"
         onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setActive(RESTING)}
         onPointerLeave={(event) => event.pointerType === "mouse" && setActive(RESTING)}
       >
@@ -197,7 +205,7 @@ export function NodeGraph() {
                   loading="eager"
                   className="size-14 rounded-[17px] outline-2 outline-offset-2 outline-transparent transition-[outline-color,scale] duration-200 group-data-[lit=true]/hub:scale-105 group-data-[lit=true]/hub:outline-accent-text"
                 />
-                <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-tile px-1 text-center leading-[1.25]">
+                <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap px-1 text-center leading-[1.25]">
                   {hub.name} <span className="block font-normal text-muted">{hub.short}</span>
                 </span>
               </>

@@ -57,6 +57,8 @@ One column on phones. Two small tiles may sit side by side.
 - First load: hero tiles rise once. After that things move because someone touched them, or once when a graphic first comes into view.
 - Tile to case study: card and art are shared elements, 450ms. On phones it ends as a full screen sheet.
 - One special moment only: the DNA in the contact tile. It flows without stopping and its cells become a QR code on tap (`components/contact/DnaCode.tsx`). The small map gathers itself once when seen. Everything else stays calm.
+- Every project has its own "How it works", made from things in that app's world, never from boxes and arrows: a marked up lecture for Nota, a receipt for Tally, a wall of frosted glass for Murmur. They sit in `components/projects/how`, with their words in `content/how`. They make sense as a still picture and only move when touched.
+- Project screens are real, use sample data, and are saved at two to three times the size they show at.
 - Hover effects have a tap version with a small hint. Tilt and glow are mouse only. Lenis is desktop only.
 - Reduced motion: states switch with no movement.
 
