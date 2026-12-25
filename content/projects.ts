@@ -187,7 +187,7 @@ export const projects: Project[] = [
     kind: "Personal finance app",
     short: "Finance app",
     summary:
-      "Bank sync, budgeting, a card rewards optimizer and group expense splitting, with about 330 Rust unit tests.",
+      "Budgeting and group expense splitting, with 385 Rust unit tests. Bank sync and a card rewards optimizer are built, but not switched on yet.",
     badge: "Work in progress",
     status: "Closed internal testing",
     tags: ["Tauri", "React", "TypeScript", "Rust", "Firebase"],
@@ -222,10 +222,10 @@ export const projects: Project[] = [
     },
     caseStudy: {
       lead: "A full stack finance app with a Rust backend.",
-      problem: "Tally puts bank sync, budgeting, card rewards and group expenses in one app.",
+      problem: "Tally is meant to put bank sync, budgeting, card rewards and group expenses in one app.",
       built: [
-        "It's Tauri, React and TypeScript, with a Rust backend, about 330 Rust unit tests and Firebase Cloud Functions.",
-        "Bank sync goes through Plaid. Subscriptions are verified server side with Google Play Billing.",
+        "It's Tauri, React and TypeScript, with a Rust backend, 385 Rust unit tests and Firebase Cloud Functions.",
+        "Bank sync, through Plaid, and the card rewards optimizer are built, but not switched on yet. Subscriptions are verified server side with Google Play Billing.",
       ],
       gallery: {
         kind: "phones",
@@ -256,7 +256,7 @@ export const projects: Project[] = [
       hardParts: [
         {
           title: "Getting the money right",
-          body: "The core financial logic is covered by about 330 Rust unit tests, and subscriptions are enforced on the server.",
+          body: "The core financial logic is covered by Rust unit tests, 385 across the backend, and subscriptions are enforced on the server.",
         },
       ],
       status: "Tally is in closed internal testing.",
