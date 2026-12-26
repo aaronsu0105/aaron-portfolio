@@ -1,11 +1,22 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { lecture, questions, words, type Question } from "@/content/how/nota";
 import { NotaCard } from "./NotaCard";
 import { NotaDates } from "./NotaDates";
 import css from "./NotaHow.module.css";
+
+/** Nota's logo, a bookmark that is also an n. It takes the text colour. */
+function NotaMark({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 96 96" aria-hidden="true" className={className}>
+      <path
+        fill="currentColor"
+        d="M15 19a9 9 0 0 1 9-9H49a32 32 0 0 1 32 32V82.5a3.5 3.5 0 0 1-3.5 3.5H66.2a5 5 0 0 1-4.5-2.8L50.2 60a2.5 2.5 0 0 0-4.4 0L34.3 83.2a5 5 0 0 1-4.5 2.8H18.5a3.5 3.5 0 0 1-3.5-3.5Z"
+      />
+    </svg>
+  );
+}
 
 type Flag = { rank: number; used: boolean; top: number };
 type Thread = { rank: number; d: string };
@@ -132,7 +143,7 @@ function Trace({
       <div className={css.answerSide}>
         <div className={css.search}>
           <p>{words.local}</p>
-          <Image src="/projects/nota-buddy-search.webp" alt="" width={477} height={559} sizes="110px" className={css.buddy} />
+          <NotaMark className={css.mark} />
         </div>
         <div ref={answer} className={css.answer}>
           <h4 className={css.label}>{words.answer}</h4>

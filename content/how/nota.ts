@@ -66,11 +66,7 @@ export const lecture = {
     {
       id: "summary",
       title: "Summary",
-      sentences: [
-        "…",
-        { id: "beats", text: "Retrieval practice beats rereading, spacing beats cramming" },
-        "…",
-      ],
+      sentences: ["…", { id: "beats", text: "Retrieval practice beats rereading, spacing beats cramming" }, "…"],
     },
   ] as { id: string; title: string; sentences: Sentence[] }[],
 };
@@ -182,13 +178,38 @@ export type OutlineDate = {
   /** Hours on the small calendar. Without them it goes in the row for things due. */
   from?: number;
   to?: number;
-  tone: "orange" | "green" | "blue";
+  tone: "iris" | "teal" | "rose";
 };
 
 export const outline: OutlineDate[] = [
-  { id: "report", line: "Lab report due Wednesday, October 28", name: "Lab report", when: "due", column: 0, tone: "green" },
-  { id: "quiz", line: "Quiz 2, Thursday, October 29, 10:30 am", name: "Quiz 2", when: "10:30 am", column: 1, from: 10.5, to: 11.5, tone: "blue" },
-  { id: "midterm", line: "Midterm, Friday, October 30, 2 to 4 pm", name: "Midterm", when: "2 pm", column: 2, from: 14, to: 16, tone: "orange" },
+  {
+    id: "report",
+    line: "Lab report due Wednesday, October 28",
+    name: "Lab report",
+    when: "due",
+    column: 0,
+    tone: "teal",
+  },
+  {
+    id: "quiz",
+    line: "Quiz 2, Thursday, October 29, 10:30 am",
+    name: "Quiz 2",
+    when: "10:30 am",
+    column: 1,
+    from: 10.5,
+    to: 11.5,
+    tone: "rose",
+  },
+  {
+    id: "midterm",
+    line: "Midterm, Friday, October 30, 2 to 4 pm",
+    name: "Midterm",
+    when: "2 pm",
+    column: 2,
+    from: 14,
+    to: 16,
+    tone: "iris",
+  },
 ];
 
 export const words = {

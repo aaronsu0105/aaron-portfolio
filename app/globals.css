@@ -28,7 +28,7 @@
   --inverse: #1c1822;
   --inverse-ink: #fbf7f4;
   --inverse-muted: #b9b0bf;
-  --art-nota: linear-gradient(150deg, #fbe3d6 0%, #f7cfc0 55%, #e9c7dc 100%);
+  --art-nota: linear-gradient(150deg, #d2dcec 0%, #c6d1e9 50%, #d8cbea 100%);
   --art-tally: linear-gradient(150deg, #e3e6fb 0%, #ccd3f6 60%, #d9cdf2 100%);
   --art-murmur: linear-gradient(150deg, #dbe6dc 0%, #f3dcc8 48%, #dccfe9 100%);
   --shadow-tile: 0 1px 1px rgb(28 24 34 / 0.03), 0 14px 34px -22px rgb(28 24 34 / 0.22);
@@ -57,7 +57,7 @@
   --inverse: #f4f0ec;
   --inverse-ink: #1c1822;
   --inverse-muted: #4f4858;
-  --art-nota: linear-gradient(150deg, #5a3429 0%, #6b3a34 55%, #4b2e46 100%);
+  --art-nota: linear-gradient(150deg, #26303f 0%, #2d3a50 50%, #3d3453 100%);
   --art-tally: linear-gradient(150deg, #2b2f55 0%, #343a6b 60%, #40315f 100%);
   --art-murmur: linear-gradient(150deg, #2f4238 0%, #5b4236 48%, #40345a 100%);
   --shadow-tile: 0 0 0 1px rgb(255 255 255 / 0.04), 0 14px 34px -22px rgb(0 0 0 / 0.7);

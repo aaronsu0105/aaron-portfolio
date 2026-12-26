@@ -20,8 +20,8 @@ export const nowBuilding = {
   heading: "Now building",
   /** Opens this project's case study. */
   project: "nota",
-  title: "Nota on the web",
-  detail: "Open to try now",
+  title: "Nota, all new",
+  detail: "New website and Windows release",
 };
 
 export const wantInto: { heading: string; items: { label: string; icon: "tech" | "hospital" | "research" }[] } = {
