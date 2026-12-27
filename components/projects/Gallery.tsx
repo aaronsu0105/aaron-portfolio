@@ -1,9 +1,10 @@
 import Image from "next/image";
 import type { Gallery as GalleryData, Project } from "@/content/projects";
 
-/** Screens of the real app, big and sharp, on the project's own colour. */
+/** Screens of the real app, big and sharp, on the project's own colour unless they bring their own background. */
 export function Gallery({ project, gallery }: { project: Project; gallery: GalleryData }) {
   const look = "h-auto w-full";
+  const tint = project.art.whole ? undefined : project.art.tint;
   if (gallery.kind === "phones")
     return (
       <ul
@@ -11,7 +12,7 @@ export function Gallery({ project, gallery }: { project: Project; gallery: Galle
         tabIndex={0}
         aria-label={`${project.name} screens`}
         className="-mx-3 flex snap-x snap-mandatory gap-4 overflow-x-auto rounded-[24px] p-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:p-8 md:gap-10 md:p-12"
-        style={{ background: project.art.tint }}
+        style={{ background: tint }}
       >
         {gallery.shots.map((shot) => (
           <li key={shot.src} className="w-[76%] shrink-0 snap-center sm:w-auto">
@@ -38,8 +39,8 @@ export function Gallery({ project, gallery }: { project: Project; gallery: Galle
       {gallery.shots.map((shot) => (
         <figure
           key={shot.src}
-          className="-mx-3 rounded-[24px] p-3 sm:mx-0 sm:p-6 md:p-10 md:pb-6"
-          style={{ background: project.art.tint }}
+          className={`-mx-3 sm:mx-0 ${tint ? "rounded-[24px] p-3 sm:p-6 md:p-10 md:pb-6" : ""}`}
+          style={{ background: tint }}
         >
           <Image
             src={shot.src}
@@ -47,8 +48,8 @@ export function Gallery({ project, gallery }: { project: Project; gallery: Galle
             height={shot.height}
             alt={shot.alt}
             quality={90}
-            sizes="(max-width: 1080px) 92vw, 900px"
-            className={`${look} rounded-[14px] shadow-art md:rounded-[18px] ${shot.phone ? "max-sm:hidden" : ""}`}
+            sizes="(max-width: 1080px) 94vw, 980px"
+            className={`${look} rounded-[14px] md:rounded-[18px] ${tint ? "shadow-art" : ""} ${shot.phone ? "max-sm:hidden" : ""}`}
           />
           {shot.phone && (
             <Image
@@ -57,8 +58,8 @@ export function Gallery({ project, gallery }: { project: Project; gallery: Galle
               height={shot.phone.height}
               alt={shot.phone.alt}
               quality={90}
-              sizes="88vw"
-              className={`${look} rounded-[16px] shadow-art sm:hidden`}
+              sizes={tint ? "88vw" : "96vw"}
+              className={`${look} rounded-[16px] sm:hidden ${tint ? "shadow-art" : ""}`}
             />
           )}
           {shot.caption && (

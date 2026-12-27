@@ -21,7 +21,7 @@ export const nowBuilding = {
   /** Opens this project's case study. */
   project: "nota",
   title: "Nota, all new",
-  detail: "New website and Windows release",
+  detail: "Redesigned from top to bottom",
 };
 
 export const wantInto: { heading: string; items: { label: string; icon: "tech" | "hospital" | "research" }[] } = {

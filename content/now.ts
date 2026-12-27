@@ -7,7 +7,7 @@ export const timeline: { when: string; now: boolean; items: { title: string; bod
     now: true,
     items: [
       { title: "Third year at Western", body: "Bioinformatics, in the BMSc program." },
-      { title: "Nota, with a new look", body: "New logo, new website and a new Windows release." },
+      { title: "Nota, redesigned", body: "Version 0.3 has a new look on every screen." },
       { title: "Tally in testing", body: "The finance app is in closed internal testing." },
     ],
   },

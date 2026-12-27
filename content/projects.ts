@@ -35,6 +35,13 @@ export type ArtImage = {
   className: string;
 };
 
+/** The picture at the top of a project. */
+export type Art =
+  /** Screens placed by hand on a colour, running off the edges. */
+  | { whole?: false; tint: string; images: ArtImage[] }
+  /** Screens shown whole, side by side and equally tall, with nothing behind them. On a phone only the first one fits. */
+  | { whole: true; images: Shot[] };
+
 export type ProjectLink = {
   label: string;
   /** Leave out until you have the link. The button shows as a placeholder. */
@@ -58,7 +65,7 @@ export type Project = {
   badge?: string;
   status: string;
   tags: string[];
-  art: { tint: string; images: ArtImage[] };
+  art: Art;
   caseStudy: {
     lead: string;
     problem: string;
@@ -85,26 +92,24 @@ export const projects: Project[] = [
     kind: "Study app",
     short: "Study app",
     summary:
-      "See your whole semester in one place. Nota reads your course outlines and lectures and keeps every date, slide, flashcard and mark in one clear place on your own laptop.",
+      "Nota puts every due date on one calendar, finds answers in your own slides, and shows how ready you are for each exam. Free, for Windows and the browser.",
     badge: "Work in progress",
-    status: "Free on Windows and the web",
+    status: "Version 0.3, out now",
     tags: ["Tauri", "React", "TypeScript", "Python"],
     art: {
-      tint: "var(--art-nota)",
+      whole: true,
       images: [
         {
-          src: "/projects/nota-site.webp",
-          width: 2400,
-          height: 1500,
-          alt: "Nota's website, saying see straight through your semester, beside a stack of glass sheets with a week calendar in front",
-          className: "left-[4%] top-[13%] w-[70%] sm:w-[68%] rounded-[14px] sm:rounded-[18px] shadow-art",
+          src: "/projects/nota-calendar.webp",
+          width: 2880,
+          height: 1800,
+          alt: "Nota's calendar for a sample week, with lectures, a lab, three due dates and a midterm coloured by course, and what's next on the right",
         },
         {
-          src: "/projects/nota-site-phone.webp",
+          src: "/projects/nota-study-phone.webp",
           width: 1170,
           height: 2532,
-          alt: "The same website on a phone",
-          className: "right-[4%] top-[34%] w-[25%] sm:top-[26%] sm:w-[21%] rounded-[14px] sm:rounded-[24px] shadow-art",
+          alt: "Nota on a phone, showing a sample midterm at 43% ready",
         },
       ],
     },
@@ -120,43 +125,24 @@ export const projects: Project[] = [
         kind: "window",
         shots: [
           {
-            src: "/projects/nota-app.webp",
-            width: 2400,
-            height: 1500,
-            alt: "The Nota app's week calendar, with lectures, a lab, due dates and a midterm coloured by course, using sample data",
-            caption: "The app itself, on a sample week",
+            src: "/projects/nota-study.webp",
+            width: 2880,
+            height: 1800,
+            alt: "Nota's study page for a sample midterm, 43% ready, with a bar for each topic showing how well you know it",
+            caption: "How ready you are for each exam, topic by topic",
             phone: {
-              src: "/projects/nota-app-phone.webp",
-              width: 1140,
-              height: 1719,
-              alt: "Close up of the Nota app's calendar, with lectures, a quiz and a midterm, using sample data",
+              src: "/projects/nota-study-phone.webp",
+              width: 1170,
+              height: 2532,
+              alt: "Nota's study page on a phone, with a sample midterm at 43% ready and a bar for each topic",
             },
           },
           {
-            src: "/projects/nota-find.webp",
-            width: 2400,
-            height: 1733,
-            alt: "Nota's website answering when is my midterm with Friday, February 12 at 2 pm, beside the course outline page with that line marked",
-            caption: "On the website: ask a question and see the page it came from",
-            phone: {
-              src: "/projects/nota-find-phone.webp",
-              width: 1170,
-              height: 2790,
-              alt: "Nota's website on a phone, answering when is my midterm with the line marked on the course outline",
-            },
-          },
-          {
-            src: "/projects/nota-ready.webp",
-            width: 2400,
-            height: 1733,
-            alt: "Nota's website showing four glass jars, one per topic, filled by how well you know each, beside a practice question",
-            caption: "On the website: jars that fill as you get ready for a midterm",
-            phone: {
-              src: "/projects/nota-ready-phone.webp",
-              width: 1170,
-              height: 2095,
-              alt: "Nota's website on a phone, with four glass jars filled by how well you know each topic",
-            },
+            src: "/projects/nota-final.webp",
+            width: 2880,
+            height: 1800,
+            alt: "Nota's grades page for a sample course, saying you need 79.6% on what's left to finish with 80%",
+            caption: "What you still need to finish with the mark you want",
           },
         ],
       },
